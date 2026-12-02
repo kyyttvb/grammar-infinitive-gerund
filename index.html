@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOP SECRET DOSSIER: To-Infinitive, Bare Infinitive &amp; Gerund</title>
+<link rel="icon" type="image/png" href="favicon.png">
+  <!-- Google Fonts: Courier Prime for Spy Dossier headers/stamps & Inter for crisp readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"Courier Prime"', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            noir: {
+              bg: '#0d1117',
+              surface: '#161b22',
+              card: '#1a202c',
+              border: '#2d3748',
+            },
+            amberSpy: {
+              DEFAULT: '#e2b714',
+              light: '#f59e0b',
+              dim: 'rgba(226, 183, 20, 0.14)',
+            },
+            crimsonSpy: {
+              DEFAULT: '#dc2626',
+              dim: 'rgba(220, 38, 38, 0.15)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Noir radar/grid background texture */
+    body {
+      background-color: #0d1117;
+      color: #f3f4f6;
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(226, 183, 20, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(220, 38, 38, 0.05) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      overflow-x: hidden;
+    }
+
+    /* Slide transition animation */
+    .slide {
+      display: none;
+      animation: dossierFade 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes dossierFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Rotated Top Secret Stamp */
+    .stamp-badge {
+      border: 2.5px solid #dc2626;
+      color: #ef4444;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transform: rotate(-3deg);
+      box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.35);
+    }
+
+    /* Custom subtle scrollbar for smaller screens */
+    .slide-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .slide-scroll::-webkit-scrollbar-track {
+      background: rgba(13, 17, 23, 0.6);
+      border-radius: 9999px;
+    }
+    .slide-scroll::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 9999px;
+    }
+    .slide-scroll::-webkit-scrollbar-thumb:hover {
+      background: #e2b714;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-amberSpy/30 selection:text-amber-200">
+
+  <!-- TOP NAVIGATION & CLASSIFIED STATUS BAR -->
+  <header class="w-full border-b border-gray-800/90 bg-[#0d1117]/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Left: Agency Tag & Menu Trigger -->
+      <div class="flex items-center gap-3">
+        <button id="menuToggleBtn" type="button" aria-label="Open Dossier Index"
+          class="p-2 rounded-lg bg-noir-card border border-gray-700/80 hover:border-amberSpy text-gray-300 hover:text-amberSpy transition flex items-center gap-2 text-xs font-mono">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span class="hidden sm:inline">INDEX</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-crimsonSpy animate-pulse"></span>
+          <span class="font-mono text-xs sm:text-sm tracking-widest text-gray-300 uppercase">
+            CLASSIFIED // <span class="text-amberSpy font-bold">FILE #007</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Slide Counter & Fullscreen Toggle -->
+      <div class="flex items-center gap-3">
+        <div id="slideCounter" class="font-mono text-xs sm:text-sm px-3 py-1 rounded-md bg-noir-card border border-gray-700/80 text-amberSpy font-bold tracking-wider">
+          FILE 01 / 10
+        </div>
+        <button id="fullscreenBtn" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen"
+          class="p-2 rounded-lg bg-noir-card border border-gray-700/80 hover:border-amberSpy text-gray-300 hover:text-amberSpy transition">
+          <svg id="fsIconExpand" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+          <svg id="fsIconCompress" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4m0 5H4m5 0L3 3m12 6V4m0 5h5m-5 0l6-6M9 15v5m0-5H4m5 0l-6 6m12-6v5m0-5h5m-5 0l6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1 bg-gray-800">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-crimsonSpy via-amberSpy to-amber-300 transition-all duration-300" style="width: 10%;"></div>
+    </div>
+  </header>
+
+  <!-- QUICK-JUMP SLIDE DRAWER (MENU) -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="slideDrawer" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-[#12161f] border-r border-gray-800 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-4 border-b border-gray-800 flex items-center justify-between">
+      <div>
+        <p class="font-mono text-[11px] text-crimsonSpy tracking-widest uppercase font-bold">GRAMMAR DIVISION</p>
+        <h2 class="font-mono text-base font-bold text-amberSpy">DOSSIER INDEX</h2>
+      </div>
+      <button id="drawerCloseBtn" type="button" aria-label="Close Index" class="p-2 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav id="drawerNav" class="flex-1 overflow-y-auto p-3 space-y-1.5 slide-scroll">
+      <!-- Populated dynamically via JS -->
+    </nav>
+    <div class="p-4 border-t border-gray-800 text-xs font-mono text-gray-400">
+      TIP: Use <span class="text-amberSpy">← / →</span> arrows or <span class="text-amberSpy">Space</span> to navigate.
+    </div>
+  </aside>
+
+  <!-- MAIN PRESENTATION STAGE -->
+  <main class="flex-1 flex items-center justify-center p-3 sm:p-6 lg:p-8">
+    <div class="w-full max-w-6xl bg-[#12161f]/95 border border-gray-800 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.65)] relative overflow-hidden flex flex-col min-h-[540px] lg:min-h-[600px]">
+
+      <!-- Subtle Dossier Corner Accent -->
+      <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-amberSpy/10 to-transparent pointer-events-none"></div>
+
+      <!-- =========================================================
+           SLIDE 1: TITLE SLIDE
+      ========================================================== -->
+      <section class="slide active flex-col justify-between p-6 sm:p-10 lg:p-12 flex-1 slide-scroll overflow-y-auto" data-title="01. Top Secret Dossier">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <span class="stamp-badge px-3 py-1 text-xs sm:text-sm rounded">EYES ONLY // GRAMMAR DIVISION</span>
+          <span class="font-mono text-xs text-gray-400 tracking-widest">CLEARANCE LEVEL: B1–B2</span>
+        </div>
+
+        <div class="my-6 sm:my-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <p class="font-mono text-amberSpy text-xs sm:text-sm tracking-[0.2em] uppercase">TOP SECRET DOSSIER // VERB PATTERNS</p>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+              To-Infinitive, <span class="text-amberSpy">Bare Infinitive</span> &amp; Gerund
+            </h1>
+            <p class="text-base sm:text-lg text-gray-300 max-w-xl leading-relaxed">
+              The Secret Agent's Field Guide to Using Verbs Correctly. Master the rules, spot the trigger words, and expose the double agents.
+            </p>
+          </div>
+
+          <!-- Mission Briefing Box -->
+          <div class="lg:col-span-5 bg-noir-card border border-gray-700/80 rounded-xl p-5 sm:p-6 shadow-lg relative">
+            <div class="flex items-center gap-2.5 mb-4 border-b border-gray-700 pb-3">
+              <!-- Briefcase SVG -->
+              <svg class="w-5 h-5 text-amberSpy shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+              </svg>
+              <h2 class="font-mono text-sm font-bold text-amberSpy tracking-wider uppercase">MISSION BRIEFING</h2>
+            </div>
+            <ul class="space-y-3 text-sm text-gray-200">
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-amberSpy/20 text-amberSpy font-bold">01</span>
+                <span><strong>Meet the 3 Suspects:</strong> Understand the form and role of each verb pattern.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-amberSpy/20 text-amberSpy font-bold">02</span>
+                <span><strong>Learn Trigger Words:</strong> Know which verbs and expressions demand each form.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-crimsonSpy/20 text-red-400 font-bold">03</span>
+                <span><strong>Expose the Double Agents:</strong> Spot verbs that change meaning completely!</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">04</span>
+                <span><strong>Pass the Field Test:</strong> Complete the 6-question interactive spy quiz.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-gray-800/80 text-xs font-mono text-gray-400">
+          <span>STATUS: READY FOR DEPLOYMENT</span>
+          <button type="button" onclick="goToSlide(1)" class="px-4 py-2 rounded-lg bg-amberSpy text-gray-950 font-bold hover:bg-amber-400 transition flex items-center gap-2">
+            OPEN DOSSIER
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 2: THE THREE SUSPECTS (Overview Table)
+      ========================================================== -->
+      <section class="slide flex-col p-6 sm:p-10 flex-1 slide-scroll overflow-y-auto" data-title="02. The Three Suspects">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <p class="font-mono text-xs text-amberSpy tracking-widest uppercase">SUSPECT LINEUP // OVERVIEW</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">The Three Suspects</h2>
+          </div>
+          <!-- Magnifying Glass SVG -->
+          <div class="p-3 rounded-xl bg-noir-card border border-gray-700 text-amberSpy hidden sm:block">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-gray-300 mb-6">
+          When two verbs meet in an English sentence, the second verb must wear the right disguise. Here are the three forms you need to recognize:
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-gray-700/80 bg-noir-card shadow-lg">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-gray-900/90 border-b border-gray-700 font-mono text-xs uppercase tracking-wider text-amberSpy">
+                <th class="p-4">Suspect</th>
+                <th class="p-4">Form</th>
+                <th class="p-4">Main Role</th>
+                <th class="p-4">Spy Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800 text-sm">
+              <tr class="hover:bg-gray-800/40 transition">
+                <td class="p-4 font-bold text-white">
+                  <span class="inline-block px-2.5 py-1 rounded bg-amberSpy/15 text-amberSpy font-mono text-xs mr-1">#1</span>
+                  To-Infinitive
+                </td>
+                <td class="p-4 font-mono text-amber-300">to + base verb<br /><span class="text-xs text-gray-400">(to hide, to spy)</span></td>
+                <td class="p-4 text-gray-300">Purpose, plans, decisions, future goals, after adjectives.</td>
+                <td class="p-4 text-gray-100 italic">She went to Vienna <strong class="text-amberSpy not-italic">to meet</strong> her contact.</td>
+              </tr>
+              <tr class="hover:bg-gray-800/40 transition">
+                <td class="p-4 font-bold text-white">
+                  <span class="inline-block px-2.5 py-1 rounded bg-crimsonSpy/20 text-red-400 font-mono text-xs mr-1">#2</span>
+                  Bare Infinitive
+                </td>
+                <td class="p-4 font-mono text-red-300">base verb, NO "to"<br /><span class="text-xs text-gray-400">(hide, spy)</span></td>
+                <td class="p-4 text-gray-300">After modal verbs, <span class="font-mono text-white">let / make</span>, and perception verbs.</td>
+                <td class="p-4 text-gray-100 italic">You must <strong class="text-red-400 not-italic">destroy</strong> this message.</td>
+              </tr>
+              <tr class="hover:bg-gray-800/40 transition">
+                <td class="p-4 font-bold text-white">
+                  <span class="inline-block px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 font-mono text-xs mr-1">#3</span>
+                  Gerund
+                </td>
+                <td class="p-4 font-mono text-emerald-300">verb + -ing<br /><span class="text-xs text-gray-400">(hiding, spying)</span></td>
+                <td class="p-4 text-gray-300">Activities, noun-like actions (subject/object), after prepositions.</td>
+                <td class="p-4 text-gray-100 italic"><strong class="text-emerald-400 not-italic">Cracking</strong> codes is her specialty.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 p-4 rounded-xl bg-amberSpy/10 border border-amberSpy/30 flex items-center gap-3 text-sm text-amber-100">
+          <span class="font-mono font-bold text-amberSpy shrink-0">INTEL TIP:</span>
+          <span>Never guess by translation! Always look at the <strong>word right before</strong> the verb to choose the right suspect.</span>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 3: SUSPECT #1 — TO-INFINITIVE (Core Rules)
+      ========================================================== -->
+      <section class="slide flex-col p-6 sm:p-10 flex-1 slide-scroll overflow-y-auto" data-title="03. To-Infinitive: Core Rules">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <p class="font-mono text-xs text-amberSpy tracking-widest uppercase">SUSPECT #1 // TO + BASE VERB</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">The To-Infinitive: 4 Core Rules</h2>
+          </div>
+          <span class="font-mono text-xs px-3 py-1 rounded-full bg-amberSpy/15 text-amberSpy border border-amberSpy/40">to + verb</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 flex-1">
+          <!-- Rule 1 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-5 flex flex-col justify-between hover:border-amberSpy/60 transition">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-lg text-amberSpy">1. Purpose (Why?)</h3>
+                <span class="font-mono text-xs text-gray-400">RULE 01</span>
+              </div>
+              <p class="text-sm text-gray-300 mb-3">Use <span class="font-mono text-white">to-infinitive</span> to explain the reason or goal of an action.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-amberSpy text-sm text-gray-100">
+              He wore a disguise <strong class="text-amberSpy">to escape</strong> the guards.
+            </div>
+          </div>
+
+          <!-- Rule 2 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-5 flex flex-col justify-between hover:border-amberSpy/60 transition">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-lg text-amberSpy">2. After Adjectives</h3>
+                <span class="font-mono text-xs text-gray-400">RULE 02</span>
+              </div>
+              <p class="text-sm text-gray-300 mb-3">Use it after adjectives like <em>dangerous, easy, hard, happy, ready, important</em>.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-amberSpy text-sm text-gray-100">
+              It is <span class="underline decoration-amberSpy/60">dangerous</span> <strong class="text-amberSpy">to trust</strong> a double agent.
+            </div>
+          </div>
+
+          <!-- Rule 3 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-5 flex flex-col justify-between hover:border-amberSpy/60 transition">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-lg text-amberSpy">3. After Question Words</h3>
+                <span class="font-mono text-xs text-gray-400">RULE 03</span>
+              </div>
+              <p class="text-sm text-gray-300 mb-2">Use it after <em>what, where, how, who, when, whether</em>.</p>
+              <p class="text-xs font-mono text-red-400 mb-3">⚠ NOTE: Never use "to-infinitive" directly after "WHY"!</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-amberSpy text-sm text-gray-100">
+              She knew <span class="underline decoration-amberSpy/60">where</span> <strong class="text-amberSpy">to hide</strong> the microfilm.
+            </div>
+          </div>
+
+          <!-- Rule 4 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-5 flex flex-col justify-between hover:border-amberSpy/60 transition">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-lg text-amberSpy">4. With TOO &amp; ENOUGH</h3>
+                <span class="font-mono text-xs text-gray-400">RULE 04</span>
+              </div>
+              <p class="text-sm text-gray-300 mb-3">Use <span class="font-mono text-white">too + adj + to-inf</span> or <span class="font-mono text-white">adj + enough + to-inf</span>.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-amberSpy text-sm text-gray-100 space-y-1">
+              <div>The safe was <span class="underline decoration-amberSpy/60">too strong</span> <strong class="text-amberSpy">to open</strong>.</div>
+              <div>He wasn't <span class="underline decoration-amberSpy/60">fast enough</span> <strong class="text-amberSpy">to catch</strong> the mole.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 4: TO-INFINITIVE — TRIGGER VERBS (Table + Callout)
+      ========================================================== -->
+      <section class="slide flex-col p-6 sm:p-10 flex-1 slide-scroll overflow-y-auto" data-title="04. To-Infinitive: Trigger Verbs">
+        <div class="mb-5">
+          <p class="font-mono text-xs text-amberSpy tracking-widest uppercase">SUSPECT #1 // TRIGGER WORDS</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Verbs Followed by To-Infinitive</h2>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-gray-700/80 bg-noir-card shadow-lg mb-5">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-gray-900/90 border-b border-gray-700 font-mono text-xs uppercase tracking-wider text-amberSpy">
+                <th class="p-3.5 w-1/4">Category</th>
+                <th class="p-3.5 w-2/5">Trigger Verbs</th>
+                <th class="p-3.5 w-1/3">Spy Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800 text-sm">
+              <tr class="hover:bg-gray-800/40 transition">
+                <td class="p-3.5 font-bold text-white">Plans &amp; Decisions</td>
+                <td class="p-3.5 font-mono text-xs sm:text-sm text-amber-200 leading-relaxed">
+                  decide, plan, agree, promise, refuse, choose, arrange
+                </td>
+                <td class="p-3.5 text-gray-200 italic">The spy <strong class="text-amberSpy not-italic">refused to reveal</strong> his identity.</td>
+              </tr>
+              <tr class="hover:bg-gray-800/40 transition">
+                <td class="p-3.5 font-bold text-white">Wants &amp; Hopes</td>
+                <td class="p-3.5 font-mono text-xs sm:text-sm text-amber-200 leading-relaxed">
+                  want, hope, expect, wish, would like, aim
+                </td>
+                <td class="p-3.5 text-gray-200 italic">We <strong class="text-amberSpy not-italic">hope to capture</strong> the mole tonight.</td>
+              </tr>
+              <tr class="hover:bg-gray-800/40 transition">
+                <td class="p-3.5 font-bold text-white">Effort &amp; Appearance</td>
+                <td class="p-3.5 font-mono text-xs sm:text-sm text-amber-200 leading-relaxed">
+                  manage, fail, learn, pretend, seem, offer, afford
+                </td>
+                <td class="p-3.5 text-gray-200 italic">She <strong class="text-amberSpy not-italic">pretended to be</strong> a diplomat.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Special Callout Box: Verb + Object + To-Infinitive -->
+        <div class="p-5 rounded-xl bg-gradient-to-r from-amberSpy/15 to-noir-card border border-amberSpy/50">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded bg-amberSpy text-gray-950 font-mono text-xs font-bold uppercase">SPECIAL PATTERN</span>
+            <h3 class="font-bold text-white text-base">Verb + Object (Person) + To-Infinitive</h3>
+          </div>
+          <p class="text-sm text-gray-300 mb-2">
+            Common command &amp; communication verbs: <span class="font-mono text-amber-300">tell, ask, warn, order, advise, force, persuade, allow</span>
+          </p>
+          <div class="p-3 rounded-lg bg-[#0d1117]/90 font-sans text-sm text-gray-100">
+            The director <strong class="text-amberSpy">ordered</strong> <span class="px-1.5 py-0.5 rounded bg-gray-800 font-mono text-xs text-white">him</span> <strong class="text-amberSpy">to burn</strong> the file.
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 5: SUSPECT #2 — BARE INFINITIVE
+      ========================================================== -->
+      <section class="slide flex-col p-6 sm:p-10 flex-1 slide-scroll overflow-y-auto" data-title="05. Bare Infinitive">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <p class="font-mono text-xs text-red-400 tracking-widest uppercase">SUSPECT #2 // BASE VERB ONLY</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">The Bare Infinitive (No "To" Allowed!)</h2>
+          </div>
+          <!-- Lock SVG -->
+          <div class="p-3 rounded-xl bg-crimsonSpy/15 border border-crimsonSpy/40 text-red-400 hidden sm:block">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 flex-1">
+          <!-- Card 1 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-5 flex flex-col justify-between hover:border-red-500/50 transition">
+            <div>
+              <h3 class="font-bold text-lg text-red-400 mb-1.5">1. After Modal Verbs</h3>
+              <p class="text-xs font-mono text-gray-300 mb-3">can, could, must, should, will, would, may, might</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-crimsonSpy text-sm text-gray-100 space-y-1">
+              <div>You <strong class="text-white">must</strong> <strong class="text-red-400">keep</strong> this secret.</div>
+              <div>He <strong class="text-white">might</strong> <strong class="text-red-400">betray</strong> us.</div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-5 flex flex-col justify-between hover:border-red-500/50 transition">
+            <div>
+              <h3 class="font-bold text-lg text-red-400 mb-1.5">2. After LET &amp; MAKE (+ Object)</h3>
+              <p class="text-sm text-gray-300 mb-2">Use bare infinitive when someone allows or forces another person to act.</p>
+              <p class="text-xs font-mono text-amberSpy mb-3">★ Passive tip: "He was made <u>to talk</u>." (Passive 'make' takes 'to'!)</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-crimsonSpy text-sm text-gray-100 space-y-1">
+              <div>They <strong class="text-white">made</strong> the suspect <strong class="text-red-400">talk</strong>.</div>
+              <div><strong class="text-white">Let</strong> me <strong class="text-red-400">check</strong> the cameras.</div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-5 flex flex-col justify-between hover:border-red-500/50 transition">
+            <div>
+              <h3 class="font-bold text-lg text-red-400 mb-1.5">3. HAD BETTER &amp; WOULD RATHER</h3>
+              <p class="text-sm text-gray-300 mb-3">Used for strong advice (<span class="font-mono text-white">had better</span>) and preference (<span class="font-mono text-white">would rather</span>).</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-crimsonSpy text-sm text-gray-100 space-y-1">
+              <div>We <strong class="text-white">had better</strong> <strong class="text-red-400">leave</strong> before midnight.</div>
+              <div>I <strong class="text-white">would rather</strong> <strong class="text-red-400">work</strong> alone.</div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-5 flex flex-col justify-between hover:border-red-500/50 transition">
+            <div>
+              <h3 class="font-bold text-lg text-red-400 mb-1.5">4. Perception Verbs (Complete Action)</h3>
+              <p class="text-sm text-gray-300 mb-2">After <span class="font-mono text-white">see, hear, watch, feel</span> when you witness the <strong>entire action</strong>.</p>
+              <p class="text-xs text-gray-400 mb-3">Contrast: <em>saw him dropping</em> = saw only part of the action in progress.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-crimsonSpy text-sm text-gray-100">
+              I <strong class="text-white">saw</strong> the agent <strong class="text-red-400">drop</strong> the briefcase.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 6: SUSPECT #3 — THE GERUND (Core Rules + Trap)
+      ========================================================== -->
+      <section class="slide flex-col p-6 sm:p-10 flex-1 slide-scroll overflow-y-auto" data-title="06. The Gerund: Core Rules">
+        <div class="flex items-center justify-between gap-4 mb-5">
+          <div>
+            <p class="font-mono text-xs text-emerald-400 tracking-widest uppercase">SUSPECT #3 // VERB + -ING</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">The Gerund (Verb Acting Like a Noun)</h2>
+          </div>
+          <!-- Fingerprint SVG -->
+          <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 hidden sm:block">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+          <!-- Section 1 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-base text-emerald-400 mb-2">1. Subject or Object</h3>
+              <p class="text-xs sm:text-sm text-gray-300 mb-3">A gerund can be the main topic (subject) or object of a sentence.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-emerald-400 text-xs sm:text-sm text-gray-100 space-y-1.5">
+              <div><strong class="text-emerald-400">Tapping</strong> phones is illegal.</div>
+              <div>Her hobby is <strong class="text-emerald-400">decoding</strong> ciphers.</div>
+            </div>
+          </div>
+
+          <!-- Section 2 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-base text-emerald-400 mb-2">2. After ALL Prepositions</h3>
+              <p class="text-xs font-mono text-gray-300 mb-3">in, on, at, of, about, before, after, without, by, instead of</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-emerald-400 text-xs sm:text-sm text-gray-100 space-y-1.5">
+              <div>He escaped <span class="underline decoration-emerald-400/60">without</span> <strong class="text-emerald-400">leaving</strong> a trace.</div>
+              <div>She is good <span class="underline decoration-emerald-400/60">at</span> <strong class="text-emerald-400">lying</strong>.</div>
+            </div>
+          </div>
+
+          <!-- Section 3 -->
+          <div class="bg-noir-card border border-gray-700/80 rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-base text-emerald-400 mb-2">3. Special Expressions</h3>
+              <p class="text-xs font-mono text-emerald-200 leading-relaxed mb-3">
+                look forward to, be used to, get used to, can't stand, can't help, it's worth, it's no use, feel like
+              </p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0d1117] border-l-4 border-emerald-400 text-xs sm:text-sm text-gray-100">
+              It's no use <strong class="text-emerald-400">hiding</strong> from MI6.
+            </div>
+          </div>
+        </div>
+
+        <!-- RED WARNING TRAP BOX -->
+        <div class="p-4 sm:p-5 rounded-xl bg-crimsonSpy/15 border-2 border-crimsonSpy/70 flex items-start gap-4">
+          <!-- Warning Triangle SVG -->
+          <svg class="w-7 h-7 text-red-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <div>
+            <p class="font-mono text-xs sm:text-sm font-bold text-red-400 tracking-wider uppercase mb-1">AGENT TRAP! WATCH OUT FOR "TO"</p>
+            <p class="text-sm text-gray-100">
+              In <strong>look forward to</strong> and <strong>be used to</strong>, the word <strong>"to"</strong> is a <u>PREPOSITION</u>, so you must use <strong>-ing</strong>!
+            </p>
+            <p class="mt-2 font-mono text-xs sm:text-sm">
+              <span class="text-emerald-400">✓ I look forward to <strong>meeting</strong> the informant.</span>
+              <span class="text-red-400 ml-3">✗ (NOT meet)</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 7: GERUND — TRIGGER VERBS (Table)
+      ========================================================== -->
+      <section class="slide flex-col p-6 sm:p-10 flex-1 slide-scroll overflow-y-auto" data-title="07. Gerund: Trigger Verbs">
+        <div class="mb-6">
+          <p class="font-mono text-xs text-emerald-400 tracking-widest uppercase">SUSPECT #3 // TRIGGER WORDS</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Verbs Followed by Gerund (-ing)</h2>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-gray-700/80 bg-noir-card shadow-lg mb-6">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-gray-900/90 border-b border-gray-700 font-mono text-xs uppercase tracking-wider text-emerald-400">
+                <th class="p-4 w-1/4">Category</th>
+                <th class="p-4 w-2/5">Trigger Verbs</th>
+                <th class="p-4 w-1/3">Spy Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800 text-sm">
+              <tr class="hover:bg-gray-800/40 transition">
+                <td class="p-4 font-bold text-white">Likes &amp; Dislikes</td>
+                <td class="p-4 font-mono text-xs sm:text-sm text-emerald-200 leading-relaxed">
+                  enjoy, dislike, mind, can't stand, detest
+                </td>
+                <td class="p-4 text-gray-200 italic">Do you <strong class="text-emerald-400 not-italic">mind waiting</strong> in the shadows?</td>
+              </tr>
+              <tr class="hover:bg-gray-800/40 transition">
+                <td class="p-4 font-bold text-white">Actions &amp; Habits</td>
+                <td class="p-4 font-mono text-xs sm:text-sm text-emerald-200 leading-relaxed">
+                  avoid, finish, keep, practice, quit, give up, delay
+                </td>
+                <td class="p-4 text-gray-200 italic">The suspect <strong class="text-emerald-400 not-italic">avoided answering</strong> the question.</td>
+              </tr>
+              <tr class="hover:bg-gray-800/40 transition">
+                <td class="p-4 font-bold text-white">Communication &amp; Risk</td>
+                <td class="p-4 font-mono text-xs sm:text-sm text-emerald-200 leading-relaxed">
+                  admit, deny, suggest, recommend, imagine, risk, consider
+                </td>
+                <td class="p-4 text-gray-200 italic">He <strong class="text-emerald-400 not-italic">denied stealing</strong> the secret blueprint.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-sm text-emerald-100 flex items-center gap-3">
+          <span class="font-mono font-bold text-emerald-400 shrink-0">MEMORY HACK:</span>
+          <span>Notice that many Gerund verbs describe <strong>real activities, past actions, or stopping/avoiding</strong> something (e.g., <em>admit, deny, finish, quit, avoid</em>).</span>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 8: THE DOUBLE AGENTS! (Meaning Changers)
+      ========================================================== -->
+      <section class="slide flex-col p-6 sm:p-10 flex-1 slide-scroll overflow-y-auto" data-title="08. The Double Agents">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <p class="font-mono text-xs text-crimsonSpy tracking-widest uppercase font-bold">HIGH ALERT // MEANING CHANGERS</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">The Double Agents!</h2>
+          </div>
+          <span class="stamp-badge px-2.5 py-1 text-[11px] rounded">DANGER: 2 MEANINGS</span>
+        </div>
+
+        <!-- Safe verbs note -->
+        <div class="mb-4 px-4 py-2.5 rounded-lg bg-noir-card border border-gray-700 text-xs sm:text-sm text-gray-300">
+          <strong class="text-emerald-400 font-mono">SAFE VERBS:</strong>
+          <span class="font-mono text-white">start, begin, continue, like, love, hate</span> take both <em>to-infinitive</em> and <em>gerund</em> with little or no change in meaning.
+          <strong class="text-red-400 ml-1">The 5 verbs below CHANGE meaning completely:</strong>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-gray-700/80 bg-noir-card shadow-lg">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-gray-900/90 border-b border-gray-700 font-mono text-xs uppercase tracking-wider">
+                <th class="p-3 text-white w-[14%]">Verb</th>
+                <th class="p-3 text-amberSpy w-[43%]">+ To-Infinitive</th>
+                <th class="p-3 text-emerald-400 w-[43%]">+ Gerund (-ing)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800 text-xs sm:text-sm">
+              <tr class="hover:bg-gray-800/40">
+                <td class="p-3 font-mono font-bold text-red-400">STOP</td>
+                <td class="p-3">
+                  <span class="text-gray-300 block">Pause one action to do another:</span>
+                  <em class="text-white">"He stopped <strong class="text-amberSpy not-italic">to check</strong> his watch."</em>
+                </td>
+                <td class="p-3">
+                  <span class="text-gray-300 block">Quit an action completely:</span>
+                  <em class="text-white">"He stopped <strong class="text-emerald-400 not-italic">working</strong> for MI6."</em>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-800/40">
+                <td class="p-3 font-mono font-bold text-red-400">REMEMBER</td>
+                <td class="p-3">
+                  <span class="text-gray-300 block">Don't forget a future task:</span>
+                  <em class="text-white">"Remember <strong class="text-amberSpy not-italic">to lock</strong> the safe."</em>
+                </td>
+                <td class="p-3">
+                  <span class="text-gray-300 block">Have a memory of the past:</span>
+                  <em class="text-white">"I remember <strong class="text-emerald-400 not-italic">meeting</strong> him in Berlin."</em>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-800/40">
+                <td class="p-3 font-mono font-bold text-red-400">FORGET</td>
+                <td class="p-3">
+                  <span class="text-gray-300 block">Fail to do a task:</span>
+                  <em class="text-white">"She forgot <strong class="text-amberSpy not-italic">to send</strong> the signal."</em>
+                </td>
+                <td class="p-3">
+                  <span class="text-gray-300 block">Lose a memory of a past event:</span>
+                  <em class="text-white">"I will never forget <strong class="text-emerald-400 not-italic">seeing</strong> that explosion."</em>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-800/40">
+                <td class="p-3 font-mono font-bold text-red-400">TRY</td>
+                <td class="p-3">
+                  <span class="text-gray-300 block">Make a hard effort:</span>
+                  <em class="text-white">"He tried <strong class="text-amberSpy not-italic">to pick</strong> the lock, but it was jammed."</em>
+                </td>
+                <td class="p-3">
+                  <span class="text-gray-300 block">Test an experiment / idea:</span>
+                  <em class="text-white">"Try <strong class="text-emerald-400 not-italic">using</strong> a different password."</em>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-800/40">
+                <td class="p-3 font-mono font-bold text-red-400">REGRET</td>
+                <td class="p-3">
+                  <span class="text-gray-300 block">Give bad news formally:</span>
+                  <em class="text-white">"We regret <strong class="text-amberSpy not-italic">to inform</strong> you the mission failed."</em>
+                </td>
+                <td class="p-3">
+                  <span class="text-gray-300 block">Feel sorry about a past mistake:</span>
+                  <em class="text-white">"He regrets <strong class="text-emerald-400 not-italic">trusting</strong> the double agent."</em>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 9: MASTER CHEAT SHEET (Quick Reference Table)
+      ========================================================== -->
+      <section class="slide flex-col p-6 sm:p-10 flex-1 slide-scroll overflow-y-auto" data-title="09. Master Cheat Sheet">
+        <div class="mb-6">
+          <p class="font-mono text-xs text-amberSpy tracking-widest uppercase">QUICK REFERENCE // POCKET GUIDE</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Master Cheat Sheet</h2>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-gray-700/80 bg-noir-card shadow-lg flex-1">
+          <table class="w-full text-left border-collapse min-w-[650px]">
+            <thead>
+              <tr class="bg-gray-900/90 border-b border-gray-700 font-mono text-xs uppercase tracking-wider">
+                <th class="p-4 text-gray-400 w-[18%]">Feature</th>
+                <th class="p-4 text-amberSpy w-[27%]">To-Infinitive</th>
+                <th class="p-4 text-red-400 w-[27%]">Bare Infinitive</th>
+                <th class="p-4 text-emerald-400 w-[28%]">Gerund</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800 text-sm">
+              <tr>
+                <td class="p-4 font-mono font-bold text-gray-300 bg-gray-900/40">Formula</td>
+                <td class="p-4 font-mono text-amber-300 font-bold">to + base verb</td>
+                <td class="p-4 font-mono text-red-300 font-bold">base verb (no "to")</td>
+                <td class="p-4 font-mono text-emerald-300 font-bold">verb + -ing</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-mono font-bold text-gray-300 bg-gray-900/40">Top Signal Words</td>
+                <td class="p-4 text-gray-200">decide, hope, refuse, pretend, too/enough, adjectives, purpose</td>
+                <td class="p-4 text-gray-200">must, can, should, let, make, had better, would rather</td>
+                <td class="p-4 text-gray-200">enjoy, avoid, deny, admit, prepositions (without, at), look forward to</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-mono font-bold text-gray-300 bg-gray-900/40">Classic Spy Example</td>
+                <td class="p-4 italic text-gray-100">"He agreed <strong class="text-amberSpy not-italic">to help</strong> us."</td>
+                <td class="p-4 italic text-gray-100">"They made him <strong class="text-red-400 not-italic">confess</strong>."</td>
+                <td class="p-4 italic text-gray-100">"She denied <strong class="text-emerald-400 not-italic">spying</strong>."</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-mono font-bold text-red-400 bg-gray-900/40">Biggest Mistake</td>
+                <td class="p-4 text-xs sm:text-sm text-gray-300">Using it after prepositions or "why".<br /><span class="text-red-400 font-mono">✗ without to leave</span></td>
+                <td class="p-4 text-xs sm:text-sm text-gray-300">Adding "to" after modals or let/make.<br /><span class="text-red-400 font-mono">✗ must to go / let me to see</span></td>
+                <td class="p-4 text-xs sm:text-sm text-gray-300">Forgetting -ing after "look forward to".<br /><span class="text-red-400 font-mono">✗ look forward to meet</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-5 flex justify-end">
+          <button type="button" onclick="goToSlide(9)" class="px-5 py-2.5 rounded-lg bg-crimsonSpy hover:bg-red-500 text-white font-mono text-sm font-bold transition flex items-center gap-2 shadow-lg">
+            PROCEED TO FIELD TEST
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 10: INTERACTIVE FIELD TEST (6-Question Spy Quiz)
+      ========================================================== -->
+      <section class="slide flex-col p-6 sm:p-10 flex-1 slide-scroll overflow-y-auto" data-title="10. Interactive Field Test">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <p class="font-mono text-xs text-amberSpy tracking-widest uppercase">FINAL EVALUATION // 6 QUESTIONS</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Interactive Field Test</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="quizScoreBadge" class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-noir-card border border-amberSpy/40 text-amberSpy font-bold">
+              SCORE: 0 / 6
+            </div>
+            <button id="retakeQuizBtn" type="button" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-600 text-xs font-mono text-gray-200 transition">
+              ↻ RETAKE MISSION
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Questions Container -->
+        <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+        <!-- Agent Rank Result Banner (hidden until all 6 answered) -->
+        <div id="quizResultBanner" class="hidden mt-5 p-5 rounded-xl border-2 bg-noir-card flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-gray-400">MISSION COMPLETE // AGENT RANK</p>
+            <h3 id="agentRankTitle" class="text-xl sm:text-2xl font-extrabold mt-1"></h3>
+            <p id="agentRankDesc" class="text-sm text-gray-300 mt-1"></p>
+          </div>
+          <button type="button" onclick="resetQuiz()" class="px-4 py-2.5 rounded-lg bg-amberSpy hover:bg-amber-400 text-gray-950 font-mono text-sm font-bold shrink-0 transition">
+            RETAKE MISSION
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- BOTTOM CONTROLS BAR -->
+  <footer class="w-full border-t border-gray-800/90 bg-[#0d1117]/95 backdrop-blur-md sticky bottom-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button id="prevBtn" type="button"
+        class="px-4 py-2.5 rounded-xl bg-noir-card border border-gray-700 hover:border-amberSpy text-gray-200 hover:text-amberSpy disabled:opacity-35 disabled:pointer-events-none font-mono text-xs sm:text-sm font-bold transition flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>PREV</span>
+      </button>
+
+      <!-- Slide Dots (Desktop) -->
+      <div id="slideDots" class="hidden md:flex items-center gap-2">
+        <!-- Populated via JS -->
+      </div>
+
+      <button id="nextBtn" type="button"
+        class="px-4 py-2.5 rounded-xl bg-amberSpy hover:bg-amber-400 text-gray-950 disabled:opacity-35 disabled:pointer-events-none font-mono text-xs sm:text-sm font-bold transition flex items-center gap-2">
+        <span>NEXT</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- PRESENTATION & QUIZ LOGIC -->
+  <script>
+    // =========================================================
+    // 1. SLIDE NAVIGATION & UI STATE
+    // =========================================================
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideDots = document.getElementById('slideDots');
+    const drawerNav = document.getElementById('drawerNav');
+
+    // Build Drawer Index & Bottom Dots
+    function initNavigationUI() {
+      slideDots.innerHTML = '';
+      drawerNav.innerHTML = '';
+
+      slides.forEach((slide, idx) => {
+        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+
+        // Bottom dot
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.ariaLabel = `Go to ${title}`;
+        dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-200 bg-gray-700 hover:bg-gray-400';
+        dot.addEventListener('click', () => goToSlide(idx));
+        slideDots.appendChild(dot);
+
+        // Drawer link
+        const navItem = document.createElement('button');
+        navItem.type = 'button';
+        navItem.className = 'w-full text-left px-3 py-2.5 rounded-lg font-mono text-xs transition flex items-center justify-between border border-transparent';
+        navItem.innerHTML = `<span class="truncate">${title}</span>`;
+        navItem.addEventListener('click', () => {
+          goToSlide(idx);
+          closeDrawer();
+        });
+        drawerNav.appendChild(navItem);
+      });
+    }
+
+    function updateUI() {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === currentSlide);
+      });
+
+      const numStr = String(currentSlide + 1).padStart(2, '0');
+      const totalStr = String(totalSlides).padStart(2, '0');
+      slideCounter.textContent = `FILE ${numStr} / ${totalStr}`;
+
+      const progressPct = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progressPct}%`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      // Update dots
+      Array.from(slideDots.children).forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.className = 'w-7 h-2.5 rounded-full transition-all duration-200 bg-amberSpy';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-200 bg-gray-700 hover:bg-gray-500';
+        }
+      });
+
+      // Update drawer active state
+      Array.from(drawerNav.children).forEach((item, i) => {
+        if (i === currentSlide) {
+          item.className = 'w-full text-left px-3 py-2.5 rounded-lg font-mono text-xs transition flex items-center justify-between bg-amberSpy/15 text-amberSpy border border-amberSpy/40 font-bold';
+        } else {
+          item.className = 'w-full text-left px-3 py-2.5 rounded-lg font-mono text-xs transition flex items-center justify-between text-gray-300 hover:bg-gray-800 border border-transparent';
+        }
+      });
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      updateUI();
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    // Keyboard navigation (Left/Right Arrows & Spacebar)
+    document.addEventListener('keydown', (e) => {
+      // Avoid hijacking spacebar if a button is focused
+      if (e.key === 'ArrowRight') {
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft') {
+        goToSlide(currentSlide - 1);
+      } else if (e.key === ' ' && e.target.tagName !== 'BUTTON') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'Escape') {
+        closeDrawer();
+      }
+    });
+
+    // =========================================================
+    // 2. DRAWER & FULLSCREEN CONTROLS
+    // =========================================================
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+    const slideDrawer = document.getElementById('slideDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+    function openDrawer() {
+      slideDrawer.classList.remove('-translate-x-full');
+      drawerBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => drawerBackdrop.classList.remove('opacity-0'));
+    }
+
+    function closeDrawer() {
+      slideDrawer.classList.add('-translate-x-full');
+      drawerBackdrop.classList.add('opacity-0');
+      setTimeout(() => drawerBackdrop.classList.add('hidden'), 200);
+    }
+
+    menuToggleBtn.addEventListener('click', openDrawer);
+    drawerCloseBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    // Fullscreen toggle
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fsIconExpand = document.getElementById('fsIconExpand');
+    const fsIconCompress = document.getElementById('fsIconCompress');
+
+    fullscreenBtn.addEventListener('click', () => {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      } catch (err) {
+        console.warn('Fullscreen not supported in this context.', err);
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      const isFs = Boolean(document.fullscreenElement);
+      fsIconExpand.classList.toggle('hidden', isFs);
+      fsIconCompress.classList.toggle('hidden', !isFs);
+    });
+
+    // =========================================================
+    // 3. INTERACTIVE FIELD TEST (SLIDE 10 QUIZ)
+    // =========================================================
+    const quizData = [
+      {
+        q: '1. He left the room without ___ a word.',
+        options: ['saying', 'to say', 'say'],
+        correct: 0,
+        explanation: 'Use a Gerund (-ing) after all prepositions like "without".'
+      },
+      {
+        q: '2. The boss made Agent X ___ the mission.',
+        options: ['cancel', 'to cancel', 'cancelling'],
+        correct: 0,
+        explanation: '"Make + object" is always followed by the Bare Infinitive (no "to").'
+      },
+      {
+        q: '3. I look forward to ___ the secret files.',
+        options: ['reading', 'read', 'to read'],
+        correct: 0,
+        explanation: 'Trap! In "look forward to", "to" is a preposition, so use a Gerund (-ing).'
+      },
+      {
+        q: '4. On the way to HQ, she stopped ___ a coded message.',
+        options: ['to send', 'sending', 'send'],
+        correct: 0,
+        explanation: '"Stop + to-infinitive" means pausing one action in order to do another.'
+      },
+      {
+        q: '5. The double agent denied ___ the password.',
+        options: ['leaking', 'to leak', 'leak'],
+        correct: 0,
+        explanation: 'The trigger verb "deny" is always followed by a Gerund (-ing).'
+      },
+      {
+        q: '6. I clearly remember ___ the dossier on your desk yesterday.',
+        options: ['leaving', 'to leave', 'leave'],
+        correct: 0,
+        explanation: '"Remember + gerund" is used for a memory of a past event.'
+      }
+    ];
+
+    let quizState = [];
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const quizResultBanner = document.getElementById('quizResultBanner');
+    const agentRankTitle = document.getElementById('agentRankTitle');
+    const agentRankDesc = document.getElementById('agentRankDesc');
+    const retakeQuizBtn = document.getElementById('retakeQuizBtn');
+
+    function renderQuiz() {
+      quizContainer.innerHTML = '';
+      quizData.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'bg-noir-card border border-gray-700/80 rounded-xl p-4 flex flex-col justify-between';
+
+        const questionText = document.createElement('p');
+        questionText.className = 'text-sm font-semibold text-white mb-3';
+        questionText.textContent = item.q;
+        card.appendChild(questionText);
+
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'grid grid-cols-3 gap-2 mb-2';
+
+        item.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = opt;
+          btn.className = 'px-2.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold border border-gray-600 bg-[#0d1117] text-gray-200 hover:border-amberSpy hover:text-amberSpy transition';
+
+          const answered = quizState[qIndex] !== undefined;
+          if (answered) {
+            btn.disabled = true;
+            if (optIdx === item.correct) {
+              btn.className = 'px-2.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold border border-emerald-400 bg-emerald-500/20 text-emerald-300';
+            } else if (optIdx === quizState[qIndex]) {
+              btn.className = 'px-2.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold border border-red-500 bg-crimsonSpy/25 text-red-300 line-through';
+            } else {
+              btn.className = 'px-2.5 py-2 rounded-lg text-xs sm:text-sm font-mono border border-gray-800 bg-[#0d1117]/60 text-gray-500 opacity-60';
+            }
+          } else {
+            btn.addEventListener('click', () => handleAnswer(qIndex, optIdx));
+          }
+
+          btnGroup.appendChild(btn);
+        });
+
+        card.appendChild(btnGroup);
+
+        // Feedback explanation
+        const feedback = document.createElement('div');
+        if (quizState[qIndex] !== undefined) {
+          const isCorrect = quizState[qIndex] === item.correct;
+          feedback.className = `text-xs mt-1 p-2 rounded-lg ${isCorrect ? 'bg-emerald-500/10 text-emerald-300' : 'bg-crimsonSpy/15 text-red-300'}`;
+          feedback.innerHTML = `<strong>${isCorrect ? '✓ CORRECT:' : '✗ INTEL:'}</strong> ${item.explanation}`;
+        } else {
+          feedback.className = 'text-xs text-gray-500 font-mono mt-1';
+          feedback.textContent = 'Select the correct verb form...';
+        }
+        card.appendChild(feedback);
+
+        quizContainer.appendChild(card);
+      });
+
+      updateQuizScore();
+    }
+
+    function handleAnswer(qIndex, optIdx) {
+      if (quizState[qIndex] !== undefined) return;
+      quizState[qIndex] = optIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      let score = 0;
+      let answeredCount = 0;
+
+      quizData.forEach((item, idx) => {
+        if (quizState[idx] !== undefined) {
+          answeredCount++;
+          if (quizState[idx] === item.correct) score++;
+        }
+      });
+
+      quizScoreBadge.textContent = `SCORE: ${score} / ${quizData.length}`;
+
+      if (answeredCount === quizData.length) {
+        quizResultBanner.classList.remove('hidden');
+        if (score === 6) {
+          quizResultBanner.className = 'mt-5 p-5 rounded-xl border-2 border-emerald-500 bg-emerald-500/10 flex flex-col sm:flex-row items-center justify-between gap-4';
+          agentRankTitle.className = 'text-xl sm:text-2xl font-extrabold mt-1 text-emerald-400';
+          agentRankTitle.textContent = '🕵️‍♂️ MASTER SPY (6 / 6)';
+          agentRankDesc.textContent = 'Flawless operation! You spotted every trigger word and double agent without a single mistake.';
+        } else if (score >= 4) {
+          quizResultBanner.className = 'mt-5 p-5 rounded-xl border-2 border-amberSpy bg-amberSpy/10 flex flex-col sm:flex-row items-center justify-between gap-4';
+          agentRankTitle.className = 'text-xl sm:text-2xl font-extrabold mt-1 text-amberSpy';
+          agentRankTitle.textContent = `🕶️ FIELD AGENT (${score} / 6)`;
+          agentRankDesc.textContent = 'Solid fieldwork! Review the few missed clues above and you will be ready for Master Spy status.';
+        } else {
+          quizResultBanner.className = 'mt-5 p-5 rounded-xl border-2 border-crimsonSpy bg-crimsonSpy/15 flex flex-col sm:flex-row items-center justify-between gap-4';
+          agentRankTitle.className = 'text-xl sm:text-2xl font-extrabold mt-1 text-red-400';
+          agentRankTitle.textContent = `📁 ROOKIE — REVIEW THE DOSSIER (${score} / 6)`;
+          agentRankDesc.textContent = 'Your cover was blown! Check Slide 9 (Master Cheat Sheet) and try the mission again.';
+        }
+      } else {
+        quizResultBanner.classList.add('hidden');
+      }
+    }
+
+    function resetQuiz() {
+      quizState = [];
+      renderQuiz();
+    }
+
+    retakeQuizBtn.addEventListener('click', resetQuiz);
+
+    // Initialize everything on load
+    initNavigationUI();
+    updateUI();
+    renderQuiz();
+  </script>
+</body>
+</html>
